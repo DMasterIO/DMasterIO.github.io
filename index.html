@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>César Encina · DMasterIO</title>
-<meta name="claude:search" content="Sitio personal de un ingeniero de software con más de trece años de experiencia, gamer, nerd, streamer y bailador de salsa cubana. Arriba, un secuenciador que toca la clave de son y enciende cada faceta en su golpe; abajo, proyectos, charlas en comunidades y enlaces. Portafolio, página de presentación, currículum en línea.">
+<meta name="claude:search" content="Sitio personal de un ingeniero de software con más de trece años de experiencia, gamer, nerd, streamer y bailador de salsa cubana. Arriba, su nombre en grande sobre azul cobalto con sus redes; abajo, proyectos, charlas en comunidades y enlaces. Portafolio, página de presentación, currículum en línea.">
 <meta name="description" content="César Encina (DMasterIO): ingeniero de software desde 2013, gamer, nerd, streamer y bailador de salsa cubana.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2445d6">
@@ -31,27 +31,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;fl
 nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 nav a{color:#fff;text-decoration:none;font-weight:700}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
-.hero h1{font-size:clamp(52px,11vw,150px);font-weight:900;font-variation-settings:"wdth" 100;letter-spacing:-.02em;margin-top:clamp(24px,6vh,72px);transition:font-variation-settings .12s ease-out}
-.hero h1.hit{font-variation-settings:"wdth" 150}
+.hero h1{font-size:clamp(52px,11vw,150px);font-weight:900;font-variation-settings:"wdth" 100;letter-spacing:-.02em;margin-top:clamp(24px,6vh,72px)}
 .who{font-size:clamp(19px,2vw,24px);max-width:36em;margin:18px 0 0}
 
-.clave{margin-top:clamp(36px,6vh,64px)}
-.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
-.bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,.6vw,8px)}
-.count{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,.6vw,8px);font-size:13px;color:#c9d2ff;margin-bottom:6px;text-align:center}
-.cell{aspect-ratio:1/1.25;border-radius:8px;background:rgba(255,255,255,.1);transition:background-color .08s,transform .08s}
-.cell.on{background:#fff}
-.cell.now{background:rgba(255,255,255,.32)}
-.cell.on.now{background:var(--pink);transform:scale(1.08)}
-.facets{display:flex;flex-wrap:wrap;gap:6px 10px;margin:22px 0 0;padding:0;list-style:none}
-.facets li{font:800 clamp(17px,2vw,24px) Anybody,sans-serif;font-variation-settings:"wdth" 110;padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.45);transition:background-color .1s,color .1s,border-color .1s}
-.facets li.lit{background:var(--pink);border-color:var(--pink);color:#1b0b2e}
-.play-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px}
-.play{font:700 18px "Atkinson Hyperlegible",sans-serif;background:#fff;color:var(--cobalt-dk);border:0;border-radius:999px;min-height:52px;padding:0 26px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
-.play:hover{background:#ffe3f0}
-.play svg{width:16px;height:16px;fill:currentColor}
-.play-row p{margin:0;color:#c9d2ff;font-size:15px;max-width:30em}
-
+.social{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:clamp(32px,5vh,52px) 0 0;padding:0}
+.social a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.social li:first-child a{background:#fff;color:var(--cobalt-dk)}
+.social a:hover{background:var(--pink);border-color:var(--pink);color:#1b0b2e}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px}
 .facts div{border-top:4px solid var(--cobalt);padding-top:14px}
 .facts b{display:block;font:900 clamp(44px,6vw,76px)/1 Anybody,sans-serif;font-variation-settings:"wdth" 120;color:var(--cobalt)}
@@ -92,8 +78,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 footer nav a{font-weight:400}
 
 @media(max-width:860px){.groups,.split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.bars{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.off{grid-template-columns:minmax(0,1fr)}.cell{aspect-ratio:1/1.1}}
-@media(prefers-reduced-motion:reduce){.hero h1,.hero h1.hit{transition:none;font-variation-settings:"wdth" 100}.cell,.facets li{transition:none}.cell.on.now{transform:none}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.off{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -101,21 +86,17 @@ footer nav a{font-weight:400}
   <div class="wrap">
     <header>
       <a class="mark" href="#">DMasterIO</a>
-      <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#charlas">Charlas</a><a href="https://twitch.tv/dmaster__io">Twitch</a><a href="https://github.com/DMasterIO">GitHub</a></nav>
+      <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#charlas">Charlas</a><a href="#fuera">Fuera del editor</a></nav>
     </header>
     <h1 id="name">César Encina</h1>
     <p class="who">Ingeniero de software desde 2013. Gamer, nerd, streamer y bailador de salsa cubana.</p>
 
-    <div class="clave" aria-label="Secuenciador con la clave de son 3-2">
-      <div class="bars" id="bars"></div>
-      <ul class="facets" id="facets">
-        <li>Ingeniero</li><li>Gamer</li><li>Nerd</li><li>Streamer</li><li>Bailador</li>
-      </ul>
-      <div class="play-row">
-        <button class="play" id="play" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="icon" d="M3 1.5v13l11-6.5z"/></svg><span id="playLabel">Tocar la clave</span></button>
-        <p>Es la clave de son 3-2, el ritmo que guía la salsa cubana. Cada golpe enciende una parte de mí.</p>
-      </div>
-    </div>
+    <ul class="social" aria-label="Redes">
+      <li><a href="https://github.com/DMasterIO">GitHub</a></li>
+      <li><a href="https://twitch.tv/dmaster__io">Twitch</a></li>
+      <li><a href="https://instagram.com/dmaster.io">Instagram</a></li>
+      <li><a href="https://slides.com/cesarencinaleon">Slides</a></li>
+    </ul>
   </div>
 </div>
 
@@ -171,7 +152,7 @@ footer nav a{font-weight:400}
 <footer>
   <div class="wrap">
     <span>César Encina, DMasterIO. Hecho en Chile.</span>
-    <nav aria-label="Enlaces"><a href="https://github.com/DMasterIO">GitHub</a><a href="https://twitch.tv/dmaster__io">Twitch</a><a href="https://slides.com/cesarencinaleon">Slides</a></nav>
+    <nav aria-label="Enlaces"><a href="https://github.com/DMasterIO">GitHub</a><a href="https://twitch.tv/dmaster__io">Twitch</a><a href="https://instagram.com/dmaster.io">Instagram</a><a href="https://slides.com/cesarencinaleon">Slides</a></nav>
   </div>
 </footer>
 
@@ -182,13 +163,13 @@ footer nav a{font-weight:400}
     ['Para jugar', [
       ['Narrador de la Noche', 'Narrador con voz y música para Una Noche de Hombres Lobo: dejas el teléfono al centro y él llama a cada rol.', 'https://dmasterio.github.io/onuw-narrador/', 'Jugar'],
       ['Teclazo', 'Carreras de mecanografía en salas con código. Gana quien termina el texto primero.', 'https://dmasterio.github.io/teclazo/', 'Jugar'],
-      ['conspiracion.cl', 'Juego de misterio por niveles, al estilo Notpron: cada clave abre la página siguiente.', gh('conspiracion.cl'), 'Ver el código'],
+      ['conspiracion.cl', 'Juego de misterio por niveles, al estilo Notpron: cada clave abre la página siguiente.', 'https://dmasterio.github.io/conspiracion.cl/', 'Jugar'],
       ['Empanadaland', 'Mod chileno para Minecraft Java y Bedrock, con empanadas, tragos dieciocheros y temporadas por fecha.', gh('empanadaland'), 'Ver el código']
     ]],
     ['Para la vida diaria', [
       ['Turno Karaoke', 'Lista de espera justa para karaokes: la gente se anota con un QR desde la mesa y el DJ ve la cola en vivo.', 'https://turno-karaoke.com', 'turno-karaoke.com'],
       ['¿Qué conozco?', 'Mapa del mundo para marcar países y ciudades visitadas, con estadísticas e imagen para compartir.', 'https://queconozco.com', 'queconozco.com'],
-      ['Calculadora de stock options', 'Pasa a pesos chilenos el valor de unas stock options en dólares.', gh('calculadora_stocks_options'), 'Ver el código']
+      ['ConAmigos', 'Registro y estadísticas de las partidas de juegos de mesa que jugamos con amigos los miércoles.', 'https://conamigos.cl', 'conamigos.cl']
     ]],
     ['Para mis herramientas', [
       ['Clean View', 'Mod de Claude Code que esconde el ruido técnico y muestra un checklist con el avance.', gh('claude-clean-view'), 'Ver el código'],
@@ -216,60 +197,6 @@ footer nav a{font-weight:400}
   document.getElementById('talks').innerHTML = talks.map(t =>
     `<li><span class="y">${esc(t[0])}</span><div><a href="https://slides.com/cesarencinaleon/${esc(t[3])}">${esc(t[1])}</a><p>${esc(t[2])}</p></div></li>`).join('');
 
-  const HITS = [0, 3, 6, 10, 12];
-  const count = ['1','y','2','y','3','y','4','y'];
-  const bars = document.getElementById('bars');
-  bars.innerHTML = [0, 1].map(b =>
-    `<div><div class="count" aria-hidden="true">${count.map(c => `<span>${c}</span>`).join('')}</div><div class="bar">${[...Array(8).keys()].map(i => { const s = b * 8 + i; return `<div class="cell${HITS.includes(s) ? ' on' : ''}" data-s="${s}"></div>`; }).join('')}</div></div>`).join('');
-
-  const cells = [...bars.querySelectorAll('.cell')];
-  const facets = [...document.querySelectorAll('#facets li')];
-  const name = document.getElementById('name');
-  const btn = document.getElementById('play');
-  const label = document.getElementById('playLabel');
-  const icon = document.getElementById('icon');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const STEP = 170;
-  let ctx = null, timer = null, step = 0;
-
-  const knock = (accent) => {
-    if (!ctx) return;
-    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'triangle';
-    o.frequency.setValueAtTime(accent ? 2100 : 1300, t);
-    g.gain.setValueAtTime(accent ? .5 : .05, t);
-    g.gain.exponentialRampToValueAtTime(.0001, t + (accent ? .09 : .03));
-    o.connect(g).connect(ctx.destination);
-    o.start(t); o.stop(t + .1);
-  };
-  const tick = () => {
-    cells.forEach(c => c.classList.remove('now'));
-    cells[step].classList.add('now');
-    const h = HITS.indexOf(step);
-    knock(h > -1);
-    if (h > -1) {
-      facets.forEach((f, i) => f.classList.toggle('lit', i === h));
-      if (!reduce) { name.classList.add('hit'); setTimeout(() => name.classList.remove('hit'), 120); }
-    }
-    step = (step + 1) % 16;
-  };
-  const stop = () => {
-    clearInterval(timer); timer = null;
-    cells.forEach(c => c.classList.remove('now'));
-    facets.forEach(f => f.classList.remove('lit'));
-    label.textContent = 'Tocar la clave';
-    icon.setAttribute('d', 'M3 1.5v13l11-6.5z');
-    btn.setAttribute('aria-pressed', 'false');
-  };
-  btn.addEventListener('click', () => {
-    if (timer) return stop();
-    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (e) { ctx = null; }
-    step = 0; tick();
-    timer = setInterval(tick, STEP);
-    label.textContent = 'Detener';
-    icon.setAttribute('d', 'M3 2h4v12H3zM9 2h4v12H9z');
-    btn.setAttribute('aria-pressed', 'true');
-  });
 }
 </script>
 </body>
