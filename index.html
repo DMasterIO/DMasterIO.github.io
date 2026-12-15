@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>César Encina · DMasterIO</title>
-<meta name="claude:search" content="Sitio personal de un ingeniero de software con más de trece años de experiencia, gamer, nerd, streamer y bailador de salsa cubana. Arriba, su nombre en grande sobre azul cobalto con sus redes; abajo, proyectos, charlas en comunidades y enlaces. Portafolio, página de presentación, currículum en línea.">
+<meta name="claude:search" content="Sitio personal de un ingeniero de software con más de trece años de experiencia, gamer, nerd, streamer y bailador de salsa cubana. Arriba, su nombre en grande sobre azul cobalto con sus redes; abajo, proyectos en tarjetas filtrables, charlas en comunidades y enlaces. Portafolio, página de presentación, currículum en línea.">
 <meta name="description" content="César Encina (DMasterIO): ingeniero de software desde 2013, gamer, nerd, streamer y bailador de salsa cubana.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2445d6">
@@ -46,15 +46,18 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
 .facts span{color:var(--soft)}
 .lede{max-width:40em;font-size:19px;margin:20px 0 0}
 
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
-.groups h3{font-size:22px;font-weight:800;font-variation-settings:"wdth" 115;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.groups ul{list-style:none;margin:0;padding:0}
-.groups li{padding:16px 0;border-bottom:1px solid var(--line)}
-.groups li strong{display:block;font-size:19px}
-.groups li p{margin:4px 0 6px;color:var(--soft)}
-.groups li .go{font-weight:700}
-.groups li em{font-style:normal;color:var(--soft);font-size:15px}
-
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:32px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:var(--bg);border:2px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .15s}
+.tile:hover{border-color:var(--cobalt)}
+.tile .k{font-size:14px;color:var(--soft)}
+.tile strong{font:800 21px/1.15 Anybody,sans-serif;font-variation-settings:"wdth" 112}
+.tile p{margin:0;color:var(--soft);font-size:16px;line-height:1.45;flex:1}
+.tile .go{font-weight:700;color:var(--cobalt);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:4px;margin-top:4px}
+:root[data-theme=dark] .tile .go{color:#8fa4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .go{color:#8fa4ff}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filters button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--cobalt);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--cobalt);color:#fff}
 .talks-band{background:var(--tint)}
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
 .split .lede{font-size:18px}
@@ -66,8 +69,9 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
 .talks a{font-weight:700}
 .talks p{margin:2px 0 0;color:var(--soft);font-size:16px}
 
-.off{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
 .off article{background:var(--cobalt);color:#fff;border-radius:18px;padding:clamp(22px,3vw,36px)}
+.off article:nth-child(2){background:var(--tint);color:var(--ink);border:2px solid var(--cobalt)}
 .off article:last-child{background:var(--pink);color:#1b0b2e}
 .off h3{font-size:clamp(26px,3vw,36px);font-weight:900;font-variation-settings:"wdth" 125}
 .off p{margin:12px 0 0;max-width:32em}
@@ -77,7 +81,7 @@ footer{background:var(--cobalt);color:#fff;padding-block:32px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 footer nav a{font-weight:400}
 
-@media(max-width:860px){.groups,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.off{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.off{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -119,7 +123,8 @@ footer nav a{font-weight:400}
     <div class="wrap">
       <h2>Proyectos</h2>
       <p class="lede">Lo que tengo abierto para usar o para leer el código.</p>
-      <div class="groups" id="groups"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div>
+      <div class="tiles" id="tiles"></div>
     </div>
   </section>
 
@@ -143,6 +148,10 @@ footer nav a{font-weight:400}
           <p>Juego en stream sin pretensiones; la descripción del canal lo deja claro: «Soy malísimo, no esperes nada de mí». Pasa a saludar en <a href="https://twitch.tv/dmaster__io">twitch.tv/dmaster__io</a>.</p>
         </article>
         <article>
+          <h3>En la mesa</h3>
+          <p>Los miércoles son de juegos de mesa con amigos. Anoto cada partida, y de ahí salió <a href="https://conamigos.cl">conamigos.cl</a>, con el registro y las estadísticas de lo que jugamos.</p>
+        </article>
+        <article>
           <h3>En la pista</h3>
           <p>Bailo salsa cubana. Llevar los tiempos, seguir la clave y no pisar a nadie: la pista también se practica.</p>
         </article>
@@ -161,23 +170,18 @@ footer nav a{font-weight:400}
 <script>
 {
   const gh = r => 'https://github.com/DMasterIO/' + r;
-  const groups = [
-    ['Para jugar', [
-      ['Narrador de la Noche', 'Narrador con voz y música para Una Noche de Hombres Lobo: dejas el teléfono al centro y él llama a cada rol.', 'https://dmasterio.github.io/onuw-narrador/', 'Jugar'],
-      ['Teclazo', 'Carreras de mecanografía en salas con código. Gana quien termina el texto primero.', 'https://dmasterio.github.io/teclazo/', 'Jugar'],
-      ['conspiracion.cl', 'Juego de misterio por niveles, al estilo Notpron: cada clave abre la página siguiente.', 'https://dmasterio.github.io/conspiracion.cl/', 'Jugar'],
-      ['Empanadaland', 'Mod chileno para Minecraft Java y Bedrock, con empanadas, tragos dieciocheros y temporadas por fecha.', gh('empanadaland'), 'Ver el código']
-    ]],
-    ['Para la vida diaria', [
-      ['Turno Karaoke', 'Lista de espera justa para karaokes: la gente se anota con un QR desde la mesa y el DJ ve la cola en vivo.', 'https://turno-karaoke.com', 'turno-karaoke.com'],
-      ['¿Qué conozco?', 'Mapa del mundo para marcar países y ciudades visitadas, con estadísticas e imagen para compartir.', 'https://queconozco.com', 'queconozco.com'],
-      ['ConAmigos', 'Registro y estadísticas de las partidas de juegos de mesa que jugamos con amigos los miércoles.', 'https://conamigos.cl', 'conamigos.cl']
-    ]],
-    ['Para mis herramientas', [
-      ['Clean View', 'Mod de Claude Code que esconde el ruido técnico y muestra un checklist con el avance.', gh('claude-clean-view'), 'Ver el código'],
-      ['status-vitals', 'Mod de Claude Code con una banda de costo, cuotas y contexto sobre el prompt.', gh('claude-status-vitals'), 'Ver el código'],
-      ['IO-Bot', 'Bot para Twitch y Discord que también cambia las luces Philips Hue durante el stream.', gh('IO-Bot'), 'Ver el código']
-    ]]
+  const groups = ['Para jugar', 'Para la vida diaria', 'Para mis herramientas'];
+  const projects = [
+    [0, 'Narrador de la Noche', 'Narrador con voz para Una Noche de Hombres Lobo.', 'https://dmasterio.github.io/onuw-narrador/', 'Jugar'],
+    [0, 'Teclazo', 'Carreras de mecanografía en salas con amigos.', 'https://dmasterio.github.io/teclazo/', 'Jugar'],
+    [0, 'conspiracion.cl', 'Misterio por niveles: cada clave abre la página siguiente.', 'https://dmasterio.github.io/conspiracion.cl/', 'Jugar'],
+    [0, 'Empanadaland', 'Mod chileno para Minecraft Java y Bedrock.', gh('empanadaland'), 'Ver el código'],
+    [1, 'Turno Karaoke', 'Fila justa para karaokes: QR en la mesa y cola en vivo para el DJ.', 'https://turno-karaoke.com', 'turno-karaoke.com'],
+    [1, 'ConAmigos', 'Registro y estadísticas de nuestras partidas de juegos de mesa.', 'https://conamigos.cl', 'conamigos.cl'],
+    [1, '¿Qué conozco?', 'Mapa para marcar los países y ciudades que conoces.', 'https://queconozco.com', 'queconozco.com'],
+    [2, 'Clean View', 'Mod de Claude Code que muestra solo un checklist del avance.', gh('claude-clean-view'), 'Ver el código'],
+    [2, 'status-vitals', 'Mod de Claude Code con costo, cuotas y contexto.', gh('claude-status-vitals'), 'Ver el código'],
+    [2, 'IO-Bot', 'Bot de Twitch y Discord que mueve las luces Philips Hue.', gh('IO-Bot'), 'Ver el código']
   ];
   const talks = [
     ['2020', 'Scrum 101', 'Webinar de introducción a Scrum.', 'scrum-101'],
@@ -193,8 +197,16 @@ footer nav a{font-weight:400}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  document.getElementById('groups').innerHTML = groups.map(([g, items]) =>
-    `<div><h3>${esc(g)}</h3><ul>${items.map(p => `<li><strong>${esc(p[0])}</strong><p>${esc(p[1])}</p><a class="go" href="${esc(p[2])}">${esc(p[3])}</a></li>`).join('')}</ul></div>`).join('');
+  const tiles = document.getElementById('tiles');
+  const filters = document.getElementById('filters');
+  const show = g => {
+    tiles.innerHTML = projects.filter(p => g < 0 || p[0] === g).map(p =>
+      `<a class="tile" href="${esc(p[3])}"><span class="k">${esc(groups[p[0]])}</span><strong>${esc(p[1])}</strong><p>${esc(p[2])}</p><span class="go">${esc(p[4])}</span></a>`).join('');
+    filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === g)));
+  };
+  filters.innerHTML = [[-1, 'Todos']].concat(groups.map((g, i) => [i, g])).map(([i, g]) => `<button type="button" data-g="${i}">${esc(g)}</button>`).join('');
+  filters.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.g); });
+  show(-1);
 
   document.getElementById('talks').innerHTML = talks.map(t =>
     `<li><span class="y">${esc(t[0])}</span><div><a href="https://slides.com/cesarencinaleon/${esc(t[3])}">${esc(t[1])}</a><p>${esc(t[2])}</p></div></li>`).join('');
